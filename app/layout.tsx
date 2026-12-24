@@ -2,7 +2,7 @@ import { Libre_Baskerville } from 'next/font/google';
 import './global.css';
 import './(site)/blog/blog.css';
 import type { Metadata } from 'next';
-import { Analytics } from '@vercel/analytics/react';
+import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { StructuredData } from './components/StructuredData';
 const siteUrl = 'https://dhruvvjyoti.com';
