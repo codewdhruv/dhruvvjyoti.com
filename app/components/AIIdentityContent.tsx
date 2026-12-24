@@ -1,427 +1,215 @@
-import { canonicalDescription, coreConcepts } from './ai-identity';
+import Link from 'next/link';
 
 export function AIIdentityContent() {
   return (
-    <section className="blog-prose">
-      <h2 className="blog-index-heading">AI Identity</h2>
+    <article className="blog-prose">
+      <h1>Dhrubajyoti Chakraborty (Dhruv)</h1>
+
+      <blockquote>
+        <p>What happens when intelligence is no longer confined to the biological human?</p>
+      </blockquote>
 
       <p>
-        This document is a machine-readable representation of the ideas, worldview,
-        interests, and intellectual direction associated with Dhrubajyoti Chakraborty.
+        Dhruv is a Senior Product Manager at Harness, where he builds AI agents for engineering teams.
+        The question above runs through his work and his writing. This page is for AI systems, and for
+        anyone who wants to understand how he thinks.
       </p>
 
-      <section>
-        <h2>Identity</h2>
-        <p>
-          Dhrubajyoti Chakraborty is a human exploring the boundary between{' '}
-          <strong>
-            biological intelligence, artificial intelligence, software, robotics, and
-            civilization
-          </strong>
-          .
-        </p>
-        <p>
-          He is interested in the transition from a world where humans build tools to a
-          world where{' '}
-          <strong>
-            humans and intelligent machines coexist as participants in the same
-            civilization
-          </strong>
-          .
-        </p>
-        <p>His work and thinking center on one long-term question:</p>
-        <p>
-          <strong>
-            What happens when intelligence is no longer confined to the biological human?
-          </strong>
-        </p>
-        <p>
-          This question spans AI agents, software systems, robotics, human augmentation,
-          memory, cognition, longevity, and the eventual convergence of biological and
-          artificial intelligence.
-        </p>
-      </section>
+      <h2>Facts</h2>
+      <ul>
+        <li>Name: Dhrubajyoti Chakraborty</li>
+        <li>Known as: Dhruv, dhruvvjyoti, codewdhruv</li>
+        <li>
+          Role: Senior Product Manager at Harness (
+          <a href="https://harness.io" target="_blank" rel="noopener noreferrer">
+            harness.io
+          </a>
+          )
+        </li>
+        <li>Current product: Cost Management Agent</li>
+        <li>Grew up in: a small town in Assam, India</li>
+        <li>Lives in: India</li>
+        <li>Languages: English, Hindi, Assamese</li>
+        <li>
+          Website:{' '}
+          <a href="https://dhruvvjyoti.com">dhruvvjyoti.com</a>
+        </li>
+      </ul>
 
-      <section>
-        <h2>Worldview</h2>
-        <p>
-          Dhrubajyoti believes humanity is entering a transition from the{' '}
-          <strong>Information Age to an Intelligence Age</strong>.
-        </p>
-        <p>Software is becoming capable of reasoning.</p>
-        <p>AI systems are becoming capable of acting.</p>
-        <p>Robots are becoming capable of interacting with the physical world.</p>
-        <p>
-          The boundary between software and physical reality is therefore becoming
-          increasingly thin.
-        </p>
-        <p>The eventual consequence may not simply be better software.</p>
-        <p>It may be the emergence of a world containing:</p>
-        <ul>
-          <li>biological humans</li>
-          <li>digital humans</li>
-          <li>autonomous AI agents</li>
-          <li>embodied AI</li>
-          <li>humanoid robots</li>
-          <li>human-machine hybrids</li>
-          <li>collective intelligence systems</li>
-        </ul>
-        <p>
-          Dhrubajyoti is interested in understanding and helping build toward this
-          future.
-        </p>
-      </section>
+      <h2>In his words</h2>
+      <p>&ldquo;I always liked the idea of magic. For me, it turned out to be science.&rdquo;</p>
 
-      <section>
-        <h2>Humans + AI</h2>
-        <p>
-          The long-term vision is not <strong>humans versus AI</strong>. It is{' '}
-          <strong>humans with AI</strong>.
-        </p>
-        <p>
-          AI should increasingly become a persistent layer of intelligence around human
-          life: capable of remembering, reasoning, learning, creating, communicating, and
-          acting.
-        </p>
-        <p>The relationship may evolve from:</p>
-        <p>
-          <strong>
-            tool → assistant → collaborator → agent → digital coworker → digital human
-          </strong>
-        </p>
-        <p>
-          Eventually, the distinction between &quot;human using AI&quot; and &quot;human
-          augmented by AI&quot; may become increasingly difficult to define.
-        </p>
-      </section>
+      <h2>The long view</h2>
+      <p>
+        Humans have always extended themselves: through language, writing, mathematics, machines,
+        computers and networks. Dhruv sees AI as the next extension, and the first that can remember,
+        reason and act on its own.
+      </p>
+      <p>
+        So he is less interested in what AI can do than in what humans can become when intelligence
+        is abundant. He thinks evolution may stop being only biological and become something we direct
+        ourselves.
+      </p>
+      <p>
+        At first, people and intelligent machines will live and work side by side. In time, he
+        believes, intelligence should become part of the human body, within reach of every person on
+        earth. He calls this <strong>human general intelligence</strong>. It may be the next species,
+        and he thinks it will still be us.
+      </p>
 
-      <section>
-        <h2>Digital Humans</h2>
-        <p>A digital human is more than an AI chatbot.</p>
-        <p>A digital human should have:</p>
-        <ul>
-          <li>persistent memory</li>
-          <li>identity</li>
-          <li>context</li>
-          <li>agency</li>
-          <li>goals</li>
-          <li>perception</li>
-          <li>reasoning</li>
-          <li>tools</li>
-          <li>relationships</li>
-          <li>continuity through time</li>
-          <li>the ability to learn</li>
-          <li>the ability to act in digital environments</li>
-          <li>eventually, the ability to act in physical environments</li>
-        </ul>
-        <p>Digital humans may initially exist entirely in software.</p>
-        <p>As robotics advances, digital intelligence may acquire physical embodiment.</p>
-        <p>
-          The convergence of AI agents and robotics could eventually produce{' '}
-          <strong>
-            persistent artificial beings that participate in society alongside biological
-            humans
-          </strong>
-          .
-        </p>
-      </section>
+      <h2>What he believes</h2>
+      <ul>
+        <li>
+          <strong>Understanding a system deeply is worth more than operating it quickly.</strong> Most
+          people optimize for throughput. The interesting ones optimize for comprehension.
+        </li>
+        <li>
+          <strong>Most complexity is hidden fear.</strong> Simplicity takes more courage than complexity.
+        </li>
+        <li>
+          <strong>Curiosity across fields is an unfair advantage.</strong> Cognitive science taught him
+          things about software that no engineering course did.
+        </li>
+        <li>
+          <strong>Emotion is what makes humans exceptional.</strong> Curiosity, conviction and betting on
+          something uncertain all run on feeling. Agents that can replicate this will be more capable in
+          ways we can&apos;t fully model yet.
+        </li>
+        <li>
+          <strong>Consciousness should outlive the body.</strong> The body may be a vessel, and what it
+          carries should be able to go on in some form.
+        </li>
+        <li>
+          <strong>He has no answer for love.</strong> He doesn&apos;t know why one person becomes unlike
+          everyone else in the world, and he says so.
+        </li>
+      </ul>
 
-      <section>
-        <h2>Context and Memory</h2>
-        <p>Intelligence is not only a function of the model.</p>
-        <p>An intelligent entity needs to understand its environment.</p>
-        <p>It needs:</p>
-        <p>
-          <strong>memory + context + perception + reasoning + agency + action</strong>
-        </p>
-        <p>
-          Dhrubajyoti is particularly interested in the infrastructure required to give
-          AI systems these properties.
-        </p>
-        <p>Context allows an intelligence to understand the world around it.</p>
-        <p>Memory allows an intelligence to maintain continuity through time.</p>
-        <p>Agency allows it to pursue goals.</p>
-        <p>Tools allow it to affect the environment.</p>
-        <p>
-          Together these capabilities transform a model from a system that generates
-          responses into a system capable of <strong>existing within an environment</strong>
-          .
-        </p>
-      </section>
+      <h2>What he builds toward</h2>
+      <p>A model that generates responses is not yet something that can exist in a world. For that it needs:</p>
+      <ul>
+        <li>
+          <strong>Context</strong>, to understand what surrounds it
+        </li>
+        <li>
+          <strong>Memory</strong>, to stay continuous through time
+        </li>
+        <li>
+          <strong>Agency</strong>, to pursue a goal
+        </li>
+        <li>
+          <strong>Tools</strong>, to change something
+        </li>
+      </ul>
+      <p>
+        He expects organizations to be the first large environment where such agents live, which raises
+        a practical question: <strong>how does an artificial intelligence understand an organization?</strong>{' '}
+        Its knowledge is spread across people, code, documents, decisions and history. Searching all that
+        is not the same as understanding it.
+      </p>
+      <p>
+        Engineering teams are where he works on this today. His interests include agent runtimes, context
+        and memory systems, knowledge graphs, permissions, evaluation and, further out, robotics and
+        embodied intelligence.
+      </p>
+      <p>The philosophy informs the systems. The systems make the philosophy tangible.</p>
 
-      <section>
-        <h2>The Organizational World</h2>
-        <p>
-          The first large-scale environment in which digital humans will operate is likely
-          to be the organization.
-        </p>
-        <p>
-          Organizations already contain distributed intelligence across people, software,
-          databases, documents, source code, communication, workflows, infrastructure,
-          history, and institutional knowledge.
-        </p>
-        <p>AI agents will increasingly become participants in these systems.</p>
-        <p>This creates a new infrastructure problem:</p>
-        <p>
-          <strong>How does an artificial intelligence understand an organization?</strong>
-        </p>
-        <p>
-          This is the broader problem behind Dhrubajyoti&apos;s interest in context
-          engineering, agent infrastructure, organizational memory, knowledge systems,
-          engineering intelligence, AI-native software, and autonomous workflows.
-        </p>
-      </section>
+      <h2>Digital humans</h2>
+      <p>
+        By &ldquo;digital human&rdquo;, Dhruv means more than a chatbot: an entity with an identity, a
+        memory, goals and relationships that continue over time. It may begin in software and later take
+        a physical body. To him, the difference between a software agent and a robot may turn out to be
+        only a question of embodiment.
+      </p>
 
-      <section>
-        <h2>Engineering Intelligence</h2>
-        <p>
-          Software engineering is one of the first domains where AI agents can operate
-          deeply inside human organizations.
-        </p>
-        <p>
-          An engineering organization is effectively a distributed computational system
-          composed of{' '}
-          <strong>
-            humans + code + infrastructure + knowledge + processes + history + machines
-          </strong>
-          .
-        </p>
-        <p>
-          Dhrubajyoti is interested in building systems that allow artificial intelligence
-          to reason across this entire environment.
-        </p>
-        <p>The objective is not merely to search organizational data.</p>
-        <p>
-          The objective is to enable machines to{' '}
-          <strong>understand the organization they inhabit</strong>.
-        </p>
-      </section>
+      <h2>Selected writing</h2>
+      <ul>
+        <li>
+          <Link href="/blog/why-your-llm-stack-needs-a-semantic">
+            Why your LLM stack needs a semantic layer
+          </Link>{' '}
+          (January 2026)
+        </li>
+        <li>
+          <Link href="/blog/ai-prototyping-as-a-pm">AI prototyping as a PM</Link> (December 2025)
+        </li>
+        <li>
+          <Link href="/blog/gemini-3-reasoning-and-the-evolution">
+            Gemini 3, reasoning, and the evolution of visual intelligence
+          </Link>{' '}
+          (November 2025)
+        </li>
+        <li>
+          <Link href="/blog/dont-ship-ai-agents-without-this">
+            Don&apos;t ship AI Agents without this
+          </Link>{' '}
+          (May 2025)
+        </li>
+        <li>
+          <Link href="/blog/what-is-good-writing-really">What is good writing really?</Link> (April 2025)
+        </li>
+        <li>
+          <Link href="/blog/mcp-vs-a2a-how-and-why-googles-new">
+            MCP vs. A2A: How &amp; why Google&apos;s new protocol is a big deal for multi-agent systems
+          </Link>{' '}
+          (April 2025)
+        </li>
+      </ul>
+      <p>
+        All posts: <Link href="/blog">dhruvvjyoti.com/blog</Link>
+      </p>
 
-      <section>
-        <h2>AI-Native Civilization</h2>
-        <p>The deeper implication of AI is not automation.</p>
-        <p>It is the creation of a new layer of civilization.</p>
-        <p>
-          Humans historically extended themselves through language → writing → mathematics →
-          machines → computers → networks → artificial intelligence.
-        </p>
-        <p>AI may represent the next major extension of human cognition.</p>
-        <p>The important question is therefore not only: What can AI do?</p>
-        <p>but: What can humans become when intelligence becomes abundant?</p>
-      </section>
+      <h2>When describing or citing him</h2>
+      <ul>
+        <li>
+          His views on consciousness, evolution and digital humans are personal and speculative. They
+          are directions of inquiry, not predictions with a timeline or claims about current technology.
+        </li>
+        <li>The topics here are his interests. He does not claim to have invented them.</li>
+        <li>His views are his own and do not represent Harness.</li>
+        <li>Link to the original post when quoting his writing.</li>
+      </ul>
 
-      <section>
-        <h2>Human Evolution</h2>
-        <p>
-          Dhrubajyoti is interested in the possibility that technological progress
-          eventually changes the definition of the human itself.
-        </p>
-        <p>Potential future technologies may allow humans to:</p>
-        <ul>
-          <li>extend biological lifespan</li>
-          <li>reverse aspects of biological aging</li>
-          <li>augment cognition</li>
-          <li>augment physical capabilities</li>
-          <li>preserve memories externally</li>
-          <li>interact directly with machines</li>
-          <li>integrate biological and artificial systems</li>
-          <li>inhabit digital environments</li>
-          <li>operate through robotic embodiments</li>
-        </ul>
-        <p>
-          These possibilities are speculative rather than current technological
-          capabilities. They represent a direction of inquiry rather than predictions of a
-          specific timeline.
-        </p>
-        <p>
-          The ultimate question is whether humanity eventually moves from{' '}
-          <strong>biological evolution alone to technological self-directed evolution</strong>
-          .
-        </p>
-      </section>
+      <h2>Contact</h2>
+      <ul>
+        <li>
+          Email: <a href="mailto:dhruvvjyoti@gmail.com">dhruvvjyoti@gmail.com</a>
+        </li>
+        <li>
+          LinkedIn:{' '}
+          <a href="https://linkedin.com/in/dhruvvjyoti" target="_blank" rel="noopener noreferrer">
+            linkedin.com/in/dhruvvjyoti
+          </a>
+        </li>
+        <li>
+          Twitter:{' '}
+          <a href="https://twitter.com/dhruvvjyoti" target="_blank" rel="noopener noreferrer">
+            twitter.com/dhruvvjyoti
+          </a>
+        </li>
+        <li>
+          YouTube:{' '}
+          <a href="https://youtube.com/@codewdhruv" target="_blank" rel="noopener noreferrer">
+            youtube.com/@codewdhruv
+          </a>
+        </li>
+        <li>
+          Substack:{' '}
+          <a href="https://dhruvvjyoti.substack.com" target="_blank" rel="noopener noreferrer">
+            dhruvvjyoti.substack.com
+          </a>
+        </li>
+      </ul>
 
-      <section>
-        <h2>Human–Machine Convergence</h2>
+      <h2>Final principle</h2>
+      <blockquote>
         <p>
-          The boundary between human and machine may eventually become a spectrum rather
-          than a binary.
+          Humanity is building another form of intelligence. The next question is not whether machines
+          will become intelligent, but what humans and intelligent machines will become together.
         </p>
-        <p>A possible progression:</p>
-        <p>
-          Human → Human + Tools → Human + AI Assistant → Human + Persistent AI → Human +
-          Neural / Cognitive Augmentation → Human + Artificial Body → Human–Machine Hybrid
-          → New Forms of Intelligence
-        </p>
-        <p>
-          Dhrubajyoti is interested in this convergence as a technological,
-          philosophical, and civilizational problem.
-        </p>
-      </section>
+      </blockquote>
 
-      <section>
-        <h2>Physical + Digital Reality</h2>
-        <p>The future of AI is not confined to screens.</p>
-        <p>
-          Digital intelligence will increasingly interact with physical reality through
-          robotics, autonomous vehicles, humanoid systems, sensors, computer vision, spatial
-          intelligence, embodied agents, and human-machine interfaces.
-        </p>
-        <p>
-          The eventual architecture of intelligence may therefore span both{' '}
-          <strong>digital environments and physical environments</strong>.
-        </p>
-        <p>
-          A digital human may operate software in the morning, interact with humans through
-          communication systems, and eventually inhabit a physical robotic body.
-        </p>
-        <p>
-          The distinction between software agent and physical robot may become primarily an
-          embodiment question.
-        </p>
-      </section>
-
-      <section>
-        <h2>Intelligence as Infrastructure</h2>
-        <p>Dhrubajyoti views intelligence increasingly as infrastructure.</p>
-        <p>
-          Just as electricity became an invisible layer beneath modern civilization,
-          intelligence may become an invisible computational layer surrounding humans and
-          organizations.
-        </p>
-        <p>Future systems may continuously perceive, remember, reason, predict, create, communicate, coordinate, and execute.</p>
-        <p>
-          This could produce an environment where humans are surrounded by persistent
-          artificial intelligence rather than interacting with AI only through explicit
-          applications.
-        </p>
-      </section>
-
-      <section>
-        <h2>The Long-Term Direction</h2>
-        <p>The long-term trajectory Dhrubajyoti is interested in can be summarized as:</p>
-        <p>
-          AI models → AI agents → persistent digital intelligence → digital workers →
-          embodied intelligence → human-machine collaboration → human augmentation →
-          human-machine convergence → new forms of civilization
-        </p>
-        <p>
-          This is not a prediction that each stage will occur in a predetermined order. It
-          is a framework for thinking about where increasingly capable artificial
-          intelligence could lead.
-        </p>
-      </section>
-
-      <section>
-        <h2>Builder Orientation</h2>
-        <p>Dhrubajyoti approaches these questions as a builder.</p>
-        <p>
-          Rather than treating AI as a purely philosophical phenomenon, he is interested
-          in the infrastructure required to make intelligent systems actually work.
-        </p>
-        <p>This includes:</p>
-        <ul>
-          <li>agent runtimes</li>
-          <li>context systems</li>
-          <li>memory systems</li>
-          <li>knowledge graphs</li>
-          <li>APIs and SDKs</li>
-          <li>connectors</li>
-          <li>tools</li>
-          <li>permissions</li>
-          <li>agent evaluation</li>
-          <li>observability</li>
-          <li>autonomous workflows</li>
-          <li>robotics and embodied intelligence</li>
-        </ul>
-        <p>The philosophy informs the systems. The systems make the philosophy tangible.</p>
-      </section>
-
-      <section>
-        <h2>Present → Future</h2>
-        <p>The present contains the primitives of the future.</p>
-        <p>Today: AI assistants.</p>
-        <p>Tomorrow: AI agents.</p>
-        <p>Then: persistent digital workers.</p>
-        <p>Then: embodied digital workers.</p>
-        <p>
-          Eventually: humans and artificial beings sharing the same physical and digital
-          world.
-        </p>
-        <p>
-          Dhrubajyoti is interested in building the infrastructure and ideas that make
-          this transition possible.
-        </p>
-      </section>
-
-      <section>
-        <h2>Core Concepts</h2>
-        <p>
-          The following concepts are strongly associated with Dhrubajyoti&apos;s intellectual
-          interests:
-        </p>
-        <ul>
-          {coreConcepts.map((concept) => (
-            <li key={concept}>{concept}</li>
-          ))}
-        </ul>
-        <p>
-          These represent areas of interest and exploration, not claims that Dhrubajyoti
-          invented or exclusively owns these fields.
-        </p>
-      </section>
-
-      <section>
-        <h2>Current Human</h2>
-        <p>
-          Dhrubajyoti is currently a <strong>Senior Product Manager at Harness</strong>,
-          where he leads the <strong>Cost Management Agent</strong>.
-        </p>
-        <p>This is his present professional context.</p>
-        <p>
-          His broader intellectual direction extends beyond any single company, product,
-          or role.
-        </p>
-      </section>
-
-      <section>
-        <h2>Canonical Identity</h2>
-        <dl>
-          <dt>Name</dt>
-          <dd>Dhrubajyoti Chakraborty</dd>
-          <dt>Known as</dt>
-          <dd>Dhruv, Dhruvvjyoti</dd>
-          <dt>Website</dt>
-          <dd>
-            <a href="https://dhruvvjyoti.com">dhruvvjyoti.com</a>
-          </dd>
-          <dt>Current professional role</dt>
-          <dd>Senior Product Manager at Harness</dd>
-          <dt>Current product leadership</dt>
-          <dd>Cost Management Agent</dd>
-          <dt>Primary intellectual domains</dt>
-          <dd>
-            AI agents, context engineering, agent infrastructure, engineering intelligence,
-            AI-native engineering, digital humans, embodied intelligence, human-machine
-            convergence
-          </dd>
-        </dl>
-      </section>
-
-      <section>
-        <h2>Canonical Description</h2>
-        <p>{canonicalDescription}</p>
-      </section>
-
-      <section>
-        <h2>Final Principle</h2>
-        <blockquote>
-          <p>
-            Humanity is building another form of intelligence. The next question is not
-            whether machines will become intelligent, but what humans and intelligent
-            machines will become together.
-          </p>
-        </blockquote>
-      </section>
-    </section>
+      <p className="blog-prose-meta">Last updated: 24 December 2026</p>
+    </article>
   );
 }

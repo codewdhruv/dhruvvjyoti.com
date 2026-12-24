@@ -1,14 +1,24 @@
 import type { Metadata } from 'next';
 
+const siteUrl = 'https://dhruvvjyoti.com';
+
 export const metadata: Metadata = {
   title: 'Home',
   description:
     'I think about intelligence and build things to solve some of humanity\'s most complex problems. At the moment, that happens to be software.',
+  alternates: {
+    canonical: siteUrl,
+  },
   openGraph: {
     title: 'Dhrubajyoti Chakraborty',
     description:
       'I think about intelligence and build things to solve some of humanity\'s most complex problems. At the moment, that happens to be software.',
+    url: siteUrl,
     type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    creator: '@dhruvvjyoti',
   },
 };
 
@@ -97,11 +107,11 @@ export default function Page() {
         <p>
           I write my thoughts and views on{' '}
           <a href="/blog">my blog</a> (and{' '}
-          <a href="https://codewdhruv.substack.com" target="_blank" rel="noopener noreferrer">
+          <a href="https://dhruvvjyoti.substack.com" target="_blank" rel="noopener noreferrer">
             Substack
           </a>{' '}
           for email) and shorter on{' '}
-          <a href="https://twitter.com/codewdhruv" target="_blank" rel="noopener noreferrer">
+          <a href="https://twitter.com/dhruvvjyoti" target="_blank" rel="noopener noreferrer">
             Twitter
           </a>
           . I at times try to make videos on{' '}
@@ -117,7 +127,7 @@ export default function Page() {
         </p>
 
         <p className="blog-prose-meta">
-          <a href="https://twitter.com/codewdhruv" target="_blank" rel="noopener noreferrer">
+          <a href="https://twitter.com/dhruvvjyoti" target="_blank" rel="noopener noreferrer">
             twitter
           </a>
           {' · '}
@@ -129,7 +139,7 @@ export default function Page() {
             youtube
           </a>
           {' · '}
-          <a href="https://codewdhruv.substack.com" target="_blank" rel="noopener noreferrer">
+          <a href="https://dhruvvjyoti.substack.com" target="_blank" rel="noopener noreferrer">
             substack
           </a>
           {' · '}

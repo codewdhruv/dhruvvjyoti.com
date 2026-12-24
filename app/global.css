@@ -11,6 +11,10 @@ body {
   font-size: 16px;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Legacy pages outside SiteChrome (admin, etc.) */
+body:not(:has(.blog-root)) {
   padding: 0 10px;
   margin: 50px auto;
   max-width: 650px;

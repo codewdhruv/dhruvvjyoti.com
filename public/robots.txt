@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://codewdhruv.com/sitemap.xml
+Sitemap: https://dhruvvjyoti.com/sitemap.xml
 
 # Important pages for sitelinks
 Allow: /work

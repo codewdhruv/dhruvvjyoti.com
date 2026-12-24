@@ -5,7 +5,7 @@ export default function robots() {
         userAgent: '*',
       },
     ],
-    sitemap: 'https://codewdhruv.com/sitemap.xml',
-    host: 'https://codewdhruv.com',
+    sitemap: 'https://dhruvvjyoti.com/sitemap.xml',
+    host: 'https://dhruvvjyoti.com',
   };
 }

@@ -11,7 +11,7 @@ export default async function sitemap() {
     lastModified: post.metadata.publishedAt,
   }));
 
-  const routes = ['', '/guestbook', '/uses', '/blog', '/blog/archive'].map(
+  const routes = ['', '/guestbook', '/uses', '/blog', '/blog/archive', '/ai-info'].map(
     (route) => ({
       url: `${SITE_URL}${route}`,
       lastModified: new Date().toISOString().split('T')[0],
