@@ -7,9 +7,8 @@ type NavItem = {
 
 const navItems: Record<string, NavItem> = {
   '/': { name: 'home' },
-  '/work': { name: 'work' },
-  '/blog': { name: 'blog', href: 'https://codewdhruv.substack.com/' },
-  '/research': { name: 'research' },
+  '/blog': { name: 'posts' },
+  '/blog/archive': { name: 'archive' },
 };
 
 export function Navbar() {

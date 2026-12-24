@@ -2,8 +2,8 @@ import { canonicalDescription, coreConcepts } from './ai-identity';
 
 export function AIIdentityContent() {
   return (
-    <section className="prose prose-neutral dark:prose-invert max-w-none">
-      <h1>Dhrubajyoti Chakraborty — AI Identity</h1>
+    <section className="blog-prose">
+      <h2 className="blog-index-heading">AI Identity</h2>
 
       <p>
         This document is a machine-readable representation of the ideas, worldview,

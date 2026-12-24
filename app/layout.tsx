@@ -3,8 +3,6 @@ import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { StructuredData } from './components/StructuredData';
-import { AIAboutSection } from './components/AIAboutSection';
-
 export const metadata: Metadata = {
   metadataBase: new URL('https://codewdhruv.com'),
   title: {
@@ -49,7 +47,6 @@ export default function RootLayout({
       </head>
       <body>
         {children}
-        <AIAboutSection />
         <Analytics />
         <SpeedInsights />
       </body>

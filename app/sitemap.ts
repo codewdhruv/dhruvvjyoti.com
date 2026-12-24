@@ -1,15 +1,27 @@
 import { getBlogPosts } from 'app/db/blog';
 
+const SITE_URL = 'https://dhruvvjyoti.com';
+const BLOG_URL =
+  process.env.NEXT_PUBLIC_BLOG_URL?.replace(/\/$/, '') ||
+  'https://blog.dhruvvjyoti.com';
+
 export default async function sitemap() {
-  let blogs = getBlogPosts().map((post) => ({
-    url: `https://codewdhruv.com/blog/${post.slug}`,
+  const blogs = getBlogPosts().map((post) => ({
+    url: `${BLOG_URL}/${post.slug}`,
     lastModified: post.metadata.publishedAt,
   }));
 
-  let routes = ['', '/blog', '/guestbook', '/uses', '/work', '/research', '/ai-info'].map((route) => ({
-    url: `https://codewdhruv.com${route}`,
-    lastModified: new Date().toISOString().split('T')[0],
-  }));
+  const routes = ['', '/guestbook', '/uses', '/blog', '/blog/archive'].map(
+    (route) => ({
+      url: `${SITE_URL}${route}`,
+      lastModified: new Date().toISOString().split('T')[0],
+    }),
+  );
 
-  return [...routes, ...blogs];
+  const blogIndex = {
+    url: BLOG_URL,
+    lastModified: new Date().toISOString().split('T')[0],
+  };
+
+  return [...routes, blogIndex, ...blogs];
 }

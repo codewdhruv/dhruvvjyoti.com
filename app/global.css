@@ -2,10 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
 body {
-  line-height: 1.4;
+  line-height: 1.5;
   font-size: 16px;
-  font-family: serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
   padding: 0 10px;
   margin: 50px auto;
   max-width: 650px;

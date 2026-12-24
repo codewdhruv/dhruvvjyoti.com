@@ -1,12 +1,17 @@
 import fs from 'fs';
 import path from 'path';
 
-type Metadata = {
+export type BlogPostMetadata = {
   title: string;
   publishedAt: string;
   summary: string;
   image?: string;
+  substackUrl?: string;
+  featured?: boolean;
+  popular?: boolean;
 };
+
+type Metadata = BlogPostMetadata;
 
 function parseFrontmatter(fileContent: string) {
   let frontmatterRegex = /---\s*([\s\S]*?)\s*---/;
@@ -18,9 +23,14 @@ function parseFrontmatter(fileContent: string) {
 
   frontMatterLines.forEach((line) => {
     let [key, ...valueArr] = line.split(': ');
-    let value = valueArr.join(': ').trim();
-    value = value.replace(/^['"](.*)['"]$/, '$1'); // Remove quotes
-    metadata[key.trim() as keyof Metadata] = value;
+    let raw = valueArr.join(': ').trim();
+    const field = key.trim();
+    if (field === 'featured' || field === 'popular') {
+      metadata[field] = raw === 'true';
+      return;
+    }
+    let value = raw.replace(/^['"](.*)['"]$/, '$1');
+    metadata[field as keyof Metadata] = value as never;
   });
 
   return { metadata: metadata as Metadata, content };
@@ -56,5 +66,25 @@ function getMDXData(dir) {
 }
 
 export function getBlogPosts() {
-  return getMDXData(path.join(process.cwd(), 'content'));
+  const posts = getMDXData(path.join(process.cwd(), 'content'));
+  return posts.sort(
+    (a, b) =>
+      new Date(b.metadata.publishedAt).getTime() -
+      new Date(a.metadata.publishedAt).getTime(),
+  );
+}
+
+export function getBlogPost(slug: string) {
+  return getBlogPosts().find((post) => post.slug === slug);
+}
+
+export function getFeaturedPost() {
+  const posts = getBlogPosts();
+  return posts.find((post) => post.metadata.featured) ?? posts[0];
+}
+
+export function getRecentPosts(limit = 6) {
+  const posts = getBlogPosts();
+  const featured = getFeaturedPost();
+  return posts.filter((post) => post.slug !== featured?.slug).slice(0, limit);
 }

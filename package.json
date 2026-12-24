@@ -1,11 +1,14 @@
 {
   "private": true,
   "scripts": {
-    "dev": "next dev --turbo",
+    "dev": "next dev",
+    "dev:turbo": "next dev --turbo",
     "build": "npm run setup && next build",
     "build-only": "next build",
     "start": "next start",
-    "setup": "node ./setup.mjs"
+    "setup": "node ./setup.mjs",
+    "sync:substack": "node ./scripts/import-substack-feed.mjs",
+    "sync:substack:dry": "node ./scripts/import-substack-feed.mjs --dry-run"
   },
   "dependencies": {
     "@codesandbox/sandpack-react": "2.12.0",

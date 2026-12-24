@@ -8,11 +8,9 @@ export const metadata: Metadata = {
 
 export default function UsesPage() {
   return (
-    <section>
-      <h1 className="font-medium text-2xl mb-8 tracking-tighter">
-        here's my setup
-      </h1>
-      <div className="prose prose-neutral dark:prose-invert">
+    <div className="site-page">
+      <h2 className="blog-index-heading">Uses</h2>
+      <div className="blog-prose">
         <h3 id="computer-office">Computer / Office</h3>
         <ul>
           <li>16&quot; Macbook Pro (2020)</li>
@@ -27,10 +25,7 @@ export default function UsesPage() {
         <ul>
           <li>
             Editor: VSCode (
-            <a href="#">
-              Settings / Extensions
-            </a>
-            )
+            <a href="#">Settings / Extensions</a>)
           </li>
           <li>Theme: One Dark Pro</li>
           <li>Terminal: Hyper / zsh</li>
@@ -75,6 +70,6 @@ export default function UsesPage() {
           <li>Tesla Model 3</li>
         </ul>
       </div>
-    </section>
+    </div>
   );
 }

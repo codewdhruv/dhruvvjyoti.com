@@ -13,8 +13,13 @@ const nextConfig = {
     useLightningcss: true,
   },
   async redirects() {
+    const staticRedirects = [
+      { source: '/work', destination: '/', permanent: true },
+      { source: '/research', destination: '/', permanent: true },
+    ];
+
     if (!process.env.POSTGRES_URL) {
-      return [];
+      return staticRedirects;
     }
 
     let redirects = await sql`
@@ -22,11 +27,14 @@ const nextConfig = {
       FROM redirects;
     `;
 
-    return redirects.map(({ source, destination, permanent }) => ({
-      source,
-      destination,
-      permanent: !!permanent,
-    }));
+    return [
+      ...staticRedirects,
+      ...redirects.map(({ source, destination, permanent }) => ({
+        source,
+        destination,
+        permanent: !!permanent,
+      })),
+    ];
   },
   headers() {
     return [
@@ -46,7 +54,7 @@ const ContentSecurityPolicy = `
     media-src 'none';
     connect-src *;
     font-src 'self' data:;
-    frame-src 'self' *.codesandbox.io vercel.live;
+    frame-src 'self' *.codesandbox.io vercel.live *.substack.com;
 `;
 
 const securityHeaders = [
