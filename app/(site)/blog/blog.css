@@ -90,6 +90,14 @@ body:has(.blog-root) a:hover {
   align-items: start;
 }
 
+/* Long-form posts: wider measure (borischerny-style reading width) */
+.site-layout:has(.blog-article-page) {
+  max-width: min(76rem, calc(100vw - 2.5rem));
+  gap: 3rem 3rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
 .site-main-column {
   min-width: 0;
 }
@@ -542,21 +550,6 @@ body:has(.blog-root) a:hover {
   gap: 0.75rem;
 }
 
-.blog-avatar {
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 999px;
-  background: var(--blog-accent-soft);
-  color: var(--blog-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.85rem;
-  font-weight: 700;
-  flex-shrink: 0;
-  border: 1px solid #c5d9f7;
-}
-
 .blog-byline {
   font-size: 0.92rem;
   color: var(--blog-muted);
@@ -577,6 +570,16 @@ body:has(.blog-root) a:hover {
 .blog-article-body {
   line-height: 1.6;
   font-size: 1rem;
+}
+
+.blog-article-page .blog-article-body,
+.blog-article-page .blog-article-header {
+  max-width: none;
+}
+
+.blog-article-page .blog-article-body {
+  font-size: 1.05rem;
+  line-height: 1.65;
 }
 
 .blog-prose--compact,
@@ -646,11 +649,28 @@ body:has(.blog-root) a:hover {
 .blog-article-body ul,
 .blog-article-body ol {
   margin: 1em 0;
-  padding-left: 1.35em;
+  padding-left: 1.5em;
+  list-style-position: outside;
+}
+
+.blog-prose ul,
+.blog-article-body ul {
+  list-style-type: disc;
+}
+
+.blog-prose ol,
+.blog-article-body ol {
+  list-style-type: decimal;
+}
+
+.blog-prose ul ul,
+.blog-article-body ul ul {
+  list-style-type: circle;
 }
 
 .blog-prose li,
 .blog-article-body li {
+  display: list-item;
   margin: 0.35em 0;
 }
 
@@ -690,14 +710,59 @@ body:has(.blog-root) a:hover {
   font-size: 0.9em;
 }
 
+.blog-article-body .blog-figure {
+  margin: 1.85em 0;
+  padding: 0;
+}
+
+.blog-article-body .blog-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d8e4f4;
+  border-radius: 14px;
+  background: #fafcff;
+}
+
+.blog-equation {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  text-align: center;
+  margin: 1.35em 0;
+  padding: 0.85rem 1rem;
+  background: var(--blog-accent-soft);
+}
+
+.blog-prose table,
+.blog-article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.blog-prose th,
+.blog-prose td,
+.blog-article-body th,
+.blog-article-body td {
+  border: 1px solid var(--blog-border);
+  padding: 0.55em 0.7em;
+  text-align: left;
+  vertical-align: top;
+}
+
+.blog-prose th,
+.blog-article-body th {
+  font-weight: 600;
+  background: #fafafa;
+}
+
 .blog-prose hr {
   border: none;
   border-top: 1px solid var(--blog-border);
   margin: 2rem 0;
-}
-
-.blog-root .blog-prose ul {
-  list-style-type: disc;
 }
 
 .blog-substack-html img {

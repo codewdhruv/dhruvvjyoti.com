@@ -118,18 +118,13 @@ export default function BlogPostPage({ params }: PageProps) {
       <header className="blog-article-header">
         <h1>{post.metadata.title}</h1>
         <p className="blog-article-dek">{post.metadata.summary}</p>
-        <div className="blog-byline-row">
-          <div className="blog-avatar" aria-hidden="true">DC</div>
-          <p className="blog-byline">
-            <strong>{AUTHOR_NAME}</strong>
-            <br />
-            {dateLabel && (
-              <time dateTime={post.metadata.publishedAt}>{dateLabel}</time>
-            )}
-            {dateLabel && ' · '}
-            {minutes} min read
-          </p>
-        </div>
+        <p className="blog-byline">
+          {dateLabel && (
+            <time dateTime={post.metadata.publishedAt}>{dateLabel}</time>
+          )}
+          {dateLabel && ' · '}
+          {minutes} min read
+        </p>
       </header>
       <BlogPostBody content={post.content} />
       <div className="blog-substack-slot" style={{ marginTop: '2.5rem' }}>
