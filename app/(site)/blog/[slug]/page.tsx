@@ -6,7 +6,6 @@ import { getBlogPost, getBlogPosts } from 'app/db/blog';
 import {
   AUTHOR_NAME,
   BLOG_BASE_URL,
-  SUBSTACK_URL,
 } from '../constants';
 import { SubstackEmbed } from '../SubstackEmbed';
 import { formatPostDate, getReadingTime } from '../utils';
@@ -127,27 +126,19 @@ export default function BlogPostPage({ params }: PageProps) {
         </p>
       </header>
       <BlogPostBody content={post.content} />
-      <div className="blog-substack-slot" style={{ marginTop: '2.5rem' }}>
-        <SubstackEmbed />
-      </div>
-      <p className="blog-article-note">
-        {substackUrl ? (
-          <>
+      {substackUrl ? (
+        <>
+          <div className="blog-substack-slot" style={{ marginTop: '2.5rem' }}>
+            <SubstackEmbed />
+          </div>
+          <p className="blog-article-note">
             Also on Substack:{' '}
             <a href={substackUrl} target="_blank" rel="noopener noreferrer">
               read there
             </a>
-          </>
-        ) : (
-          <>
-            This post is also on{' '}
-            <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">
-              Substack
-            </a>
-            .
-          </>
-        )}
-      </p>
+          </p>
+        </>
+      ) : null}
     </article>
     </div>
   );

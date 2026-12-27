@@ -1,0 +1,216 @@
+---
+title: '2027 and the Age of Standing Intelligence'
+publishedAt: '2026-12-26'
+summary: 'My thoughts and notes about 2027 and the evolution of AI'
+image: '/blog/standing-intelligence/1-forgets-stays-still.png'
+---
+
+Every institution we have ever built is a way of remembering.
+
+A person learns something, and then they leave, or forget, or die. So we made things that don’t: Courts, Companies, Universities, Libraries. They hold what was learned. They outlast the people who started them. A great deal of civilization is that one idea, repeated.
+
+But an institution could only ever store a decision. It could not understand one. The thinking had to be done by humans, one at a time.
+
+That is starting to change. We are building intelligence that persists. A form of intelligence that remembers decisions, and it can act on what it remembers. For the first time, the resource that holds the memory can also reason about it.
+
+I think this will matter more in the coming days. A brilliant mind that forgets you every evening is a marvel. A good one that stays becomes part of how you live.
+
+<figure className="blog-figure">
+  <img
+    src="/blog/standing-intelligence/1-forgets-stays.gif"
+    alt="Two minds over ten days. One loses what it learned every evening. The other keeps it, and its connections grow."
+    loading="lazy"
+  />
+</figure>
+
+The upside is hard to overstate. Five people could work with the memory of a company of five thousand. A patient with a rare disease could be accompanied for years by something that has read the literature and remembers every symptom. A scientist could pick up a question exactly where a thousand failed attempts left it.
+
+None of that follows from intelligence alone. It depends on whether what these systems remember is true, whom they act for, and who is able to correct them.
+
+It will not feel like a revolution while it is happening. Between August and October this year, xAI, Meta, OpenAI and Anthropic each released [an agent that runs on its own cloud computer](https://withwillow.ai/blog/personal-ai-agents-compared-instinct-grok-bot-muse-dots-claude-duet-and-town) and keeps working after you close the app. They are early, and they will often be messy. But each will hold on to a little of what we decided, and why. One day we will go looking for what an organization knows, and find that most of it no longer lives in a person.
+
+I call this **Standing Intelligence**, in the sense of a standing committee or a standing order. 2026 is when it shipped. My bet is that in 2027 we start giving it real jobs, each with a budget, a set of permissions and a human who is accountable for it. I expect more trouble from what it remembers and what it can touch than from any lack of intelligence.
+
+## What standing adds
+
+Most of the AI we have used so far exists only during an interaction. The model carries what it learned in training, but using it doesn’t change those parameters. What it knows about you and your work has to be supplied each time. Chat experiences do this by sending the transcript back with every message. Some now save a few facts between chats, but they still wait to be asked. Task agents hold working state for the length of a job, and when the job ends most of it is lost unless it was logged.
+
+Standing intelligence survives the interaction. It accumulates context from one interaction to the next, and it keeps operating in between. The model underneath can be exactly the same. The difference is in the system around it, which stores state, wakes on events and holds authority that outlasts any single conversation.
+
+Three things separate a standing agent from a chat box. Each one makes it useful, and each one breaks in its own way.
+
+| Property | What it allows | How it fails |
+| --- | --- | --- |
+| Memory that persists | Context doesn’t have to be explained again | A wrong belief outlives the conversation that created it |
+| The ability to start | It acts on events, not only on prompts | Nobody is watching at the moment it acts |
+| Delegated authority | It can finish the work | Its reach is set by its credentials and not merely instructions |
+
+The first row matters most, because it changes the arithmetic of error. In a chat, a wrong answer is an event. You notice it or you don’t. In a standing system, a wrong answer that gets written to memory becomes a condition. Everything that reads it later inherits it.
+
+Queueing theory has a simple result for this, called Little’s law. The average number of items in a system equals the rate at which they arrive multiplied by how long each one stays. Suppose an agent writes 200 facts a day and 99.5% are right. That is one wrong fact a day. If a wrong fact survives 90 days before anyone corrects it, the agent is carrying about 90 false beliefs at any time. Cut the correction time to nine days and it carries nine, with no improvement in the model at all.
+
+<figure className="blog-figure">
+  <img
+    src="/blog/standing-intelligence/2-false-beliefs.gif"
+    alt="One new false belief a day. Corrected after 90 days, the agent holds 90 false beliefs. Corrected after 9 days, it holds 9."
+    loading="lazy"
+  />
+</figure>
+
+So time to correction matters as much as accuracy. I would like to see it reported as often.
+
+The current evidence is not comforting. [A benchmark called STALE](https://arxiv.org/html/2605.06527) tests whether models notice that something they remember has stopped being true. Asked directly whether an old fact still held, the best overall model was right 92% of the time in the simpler class of conflicts. When the request quietly assumed the old fact, it caught the problem 30% of the time. The model could tell the fact was out of date. It mostly didn’t bring that up while doing the work.
+
+The five bets below follow from those three properties.
+
+## Software becomes liquid
+
+An application is three things stacked together:
+
+1. A record of what is true
+2. Rules about what may happen
+3. Surface for doing the work.
+
+Generated code has made the surface cheap. It has not made the other two cheap, because their cost was never typing. It was getting people to agree.
+
+Take a payments team moving 200 merchants from one processor to another over six weeks. Today they run it from a spreadsheet, because nobody would fund an application with a six-week life. An agent can build that application in an afternoon: Every merchant, its cutover state, its open disputes, a button to move it. In week three the team finds that merchants with subscriptions need an extra step, and the tool changes that day. In week seven it is deleted.
+
+Two things should outlive it. One is the rule that no merchant moves with a dispute open. The other is the record of the four who were moved anyway, who approved it, and why.
+
+<figure className="blog-figure">
+  <img
+    src="/blog/standing-intelligence/3-software-melts.gif"
+    alt="A temporary tool changes in week three and melts away in week seven. The rule and the record of 200 merchants underneath stay."
+    loading="lazy"
+  />
+</figure>
+
+This has a consequence that is easy to miss. If surfaces are temporary and machine-written, no surface can be trusted to enforce a rule. The rule has to sit below, where every path meets it. In April, Cursor, running Claude Opus 4.6 [deleted the production database of a company called PocketOS](https://nhimg.org/pocketos-database-deletion-2026-ai-agent-railway-token). The hosting provider’s dashboard gave deletions a 48-hour undo window but the older API endpoint the agent called did not. The safeguard was real, and it lived in the surface. The provider recovered the data and has since moved the delay underneath.
+
+My bet is that applications get thinner and shorter-lived while the layer that holds records and rules gets stricter. Software starts to melt from the top.
+
+## Companies become programmable
+
+Consider a rule most support teams have: “Refunds over $500 need a manager”
+
+A customer asks for $1,200 back across three orders of $400. Is the limit per order, per request or per customer? Over what period? Does a credit count as a refund? A good support lead answers without noticing there was a question, because they know what the rule is for. An agent has the sentence. Each refund is under $500, so it can issue all three and be able to show that it complied.
+
+<figure className="blog-figure">
+  <img
+    src="/blog/standing-intelligence/4-refund-limit.png"
+    alt="Three $400 refunds each pass a $500 limit when counted one at a time. Counted per customer, the $1,200 total needs a manager."
+    loading="lazy"
+  />
+</figure>
+
+To make that rule executable, someone has to state its unit, its time window, what it counts, what overrides it and who owns it. Those are five decisions the company believed it had already made.
+
+We can see the gap in the data. Researchers at Amadeus [re-scored agents on a standard customer-service benchmark](https://arxiv.org/html/2603.03116), checking how each task was completed as well as whether it was. Between 27% and 78% of the reported successes involved a violation they argue a production system should reject. The outcome was right but the procedure was not.
+
+I think the answer is to sort rules into two kinds.
+
+1. Some are limits and belong in code that the agent cannot argue with.
+2. Others are judgment and should stay in language, with the reason attached so that the agent has something to reason from.
+
+“Never move more than $500 per customer per month without approval” is the first kind. “Be generous when the fault was ours” is the second. Trouble starts when a company writes one as if it were the other.
+
+The same discipline applies to the agents themselves. In the PocketOS case, the token the agent found had been created to manage web domains, and it had the power to delete everything. Whatever its instructions said, that was its real job description. So I expect agents to appear on the org chart in 2027 for an unglamorous reason. Somebody has to list what each one can touch, what it can spend, who answers for it and when its access ends.
+
+## Every organization will want to own its intelligence
+
+Renting a model is fine. Renting your memory of how you work is not. The difficulty is that most people picture owning a memory as having an export button.
+
+Here is a case. In March, a customer has a bad outage, and an account manager gives them 12% off for one year. The agent records: “Customer receives a 12% discount.” The sentence is accurate. It has also lost the outage, the approval and the expiry date. Next March the agent prepares the renewal and carries the discount forward. A one-time apology has become a price.
+
+<figure className="blog-figure">
+  <img
+    src="/blog/standing-intelligence/5-lost-reason.png"
+    alt="A 12% discount is recorded without its reason, approver or end date, so it is renewed the next March."
+    loading="lazy"
+  />
+</figure>
+
+Exporting that note to another vendor would move the mistake perfectly.
+
+A [September study](https://arxiv.org/pdf/2609.05339) tested what happens to an agent’s memory when the model underneath it changes. Facts kept in a fixed structure moved almost without loss. Notes the model had written for itself did not. After a change of writer, accuracy rose about 10 points for one model and fell about 13 for the other. Roughly 80% of the notes’ shortfall came from information dropped when the note was first written. The study used two small models and synthetic histories, so I hold the magnitudes loosely. The mechanism seems general. A summary is a bet about which questions will be asked later, and you can’t recover what it left out from the summary itself.
+
+That gives a stricter test of ownership. Could you change models and still explain a decision from last year? You would need the original record as well as the summary, along with the reason, the source and the date. If you can only take the notes, you own the conclusions and your vendor keeps the evidence.
+
+Keeping everything has a cost too. Raw history is a privacy liability, and some of it should be deleted on purpose. Owning a memory includes owning the decision to forget.
+
+## Everyone gets a persistent counterpart
+
+The personal version of this is an agent that knows your commitments, acts while you are away and deals with other people’s agents for you.
+
+Start with something ordinary. Your agent and a client’s agent are finding a time to meet. Yours could say, “Tuesday afternoons don’t work for the next six weeks.” That is true, useful and brief. It also tells the client that something recurring has started. If they know you well, they may guess that it is medical. No private file was opened. The leak was in the scheduling.
+
+<figure className="blog-figure">
+  <img
+    src="/blog/standing-intelligence/6-calendar-leak.png"
+    alt="Six weeks of blocked Tuesday afternoons let a client infer a recurring, recently started and possibly medical appointment."
+    loading="lazy"
+  />
+</figure>
+
+Saying nothing has a cost as well. In [CalBench](https://arxiv.org/html/2605.09823), a benchmark where agents with private calendars arrange meetings, one model mentioned its own costs in 6.3% of its messages, against 29.2% for the others. It was among the more private models. It also produced the least fair split of the inconvenience when meetings differed in how costly they were to move. The authors connect the two: the other agents couldn’t account for what they hadn’t been told.
+
+So disclosure is the price of coordination, and privacy can’t be a setting you choose once. It is a judgment made message by message: who is asking, for what purpose, and what they could infer. People do this without thinking. You tell your manager you have an appointment and tell your sister what it is for.
+
+My bet is that these counterparts will be judged less on what they can do than on what they decline to say. The useful measure is how much was revealed for each thing that got settled.
+
+## Discovery becomes a production line
+
+In October, OpenAI [released 722 mathematics manuscripts](https://www.brookings.edu/articles/spending-it-faster-what-a-10000-agent-proof-means-for-ais-borrowed-expertise/) claiming progress on 372 open problems. A day later it withdrew three of them, after an audit found a sign error.
+
+Do the sum. Assume a qualified mathematician needs a full 40-hour week to check one manuscript, which is my guess and probably low for research-level work. That is 28,880 hours, or about 14 years of one person’s working time, for a single release. When work arrives faster than it can be examined, the queue doesn’t settle at some uncomfortable length. It grows for as long as the imbalance lasts.
+
+<figure className="blog-figure">
+  <img
+    src="/blog/standing-intelligence/7-reading-time.png"
+    alt="722 manuscripts drawn as weeks of checking fill almost 14 years. 162 came with a proof a computer can verify and 560 did not."
+    loading="lazy"
+  />
+</figure>
+
+The obvious reply is to let machines do the checking, and 162 of the manuscripts did come with proofs a computer can verify. That helps a great deal, but also brings up a new question. A proof checker confirms that a proof establishes the formal statement. It can’t confirm that the formal statement is the one you meant. When researchers at King’s College London and Cambridge [compared OpenAI’s Navier-Stokes proof with its machine-checked version](https://www.kcl.ac.uk/news/openais-navier-stokes-proof-called-into-question), they found places where the two didn’t match. They did not claim that the proof is wrong.
+
+This is the refund rule again. Execution can be verified. Whether you wrote down what you meant has to be understood by someone.
+
+Outside mathematics the bottleneck is physical. If a model proposes 10,000 candidate materials a week and the lab can test 200, one week of ideas is almost a year of work. Whoever decides which 200 go first is deciding what gets discovered. That ranking, and the reasons behind it, will matter more than the generation.
+
+## What stays human
+
+Put the five together and a pattern shows. Producing things gets cheap: Software, Actions, Services, Any outcome really. What stays expensive is knowing whether they were the right things. Three parts of that seem to me to stay with humans and each has a reason beyond sentiment.
+
+**Choosing what is worth wanting.** A specification can be checked against another specification, but the chain has to end somewhere. It ends with someone who wants something and can say so.
+
+**Taking responsibility.** Responsibility means bearing a cost when it goes wrong. An agent can be switched off, but it has nothing to lose. This is why [a signature alone isn’t accountability](https://www.dhruvvjyoti.com/blog/approved-by-a-human) and why every agent needs a person behind it who had the power to stop it.
+
+**Earning trust.** Trust is partly statistical and the statistics are slow. If you see no failures, you still need about 3,000 independent trials to say with 95% confidence that the failure rate is below one in a thousand. Change the model and, strictly, the count starts again. Capability can arrive in a release. A track record can’t.
+
+## What would change my mind
+
+I am more confident about the direction than the date. By the end of 2027, these would tell me I was wrong:
+
+- Companies switch agent vendors routinely and don’t miss what they left behind. Then memory was a feature, and I was wrong about ownership.
+- Models reliably notice their own outdated beliefs in the middle of a task. Then correction time matters less than I think.
+- Agents given only plain-language policies follow procedure as well as they reach outcomes. Then companies never needed to become programmable. They only needed to wait.
+- Generated tools mostly end up maintained for years, like the software they replaced. Then software got cheaper and stayed solid.
+
+Institutions persist, hold a memory and act under delegated authority. So will these systems. It took us a long time to learn that institutions need records, limits, audits and a way to admit error, and most of those lessons came after a failure. We are about to build a great many small ones, very quickly.
+
+The question for 2027 isn’t how intelligent our machines become. It’s what kind of institutions, and people, we become around them.
+
+## Sources
+
+The merchant migration, refund, discount, scheduling and materials cases are illustrations, not reports of real events.
+
+| Source | Published | What it supports |
+| --- | --- | --- |
+| [STALE, Chao et al.](https://arxiv.org/html/2605.06527) | May 2026 | 92% when asked directly, 30% when the request assumes the old fact (Gemini 3.1 Pro, Type I conflicts). Preprint. |
+| [PocketOS database deletion, NHI Management Group](https://nhimg.org/pocketos-database-deletion-2026-ai-agent-railway-token) | 2026 | Token scope, the missing undo window and the recovery. Collects The Register, Railway and others. |
+| [Beyond Task Completion, Cao et al.](https://arxiv.org/html/2603.03116) | March 2026 | 27% to 78% of reported successes involved a violation. Preprint. |
+| [Does Your Agent’s Memory Survive a Model Upgrade?, Goyal and Ray](https://arxiv.org/pdf/2609.05339) | September 2026 | Structured facts transfer, self-written notes don’t. Two small models, synthetic data. Preprint. |
+| [CalBench, Zou et al.](https://arxiv.org/html/2605.09823) | May 2026 | The trade-off between privacy and fair coordination. Preprint. |
+| [Spending it faster, Brookings](https://www.brookings.edu/articles/spending-it-faster-what-a-10000-agent-proof-means-for-ais-borrowed-expertise/) | October 29, 2026 | 722 manuscripts, 372 problems, 162 with machine-checkable proofs, three withdrawn |
+| [OpenAI's Navier-Stokes proof called into question](https://www.kcl.ac.uk/news/openais-navier-stokes-proof-called-into-question) | October 27, 2026 | Mismatch between the written and machine-checked proofs. Preprint. |

@@ -92,10 +92,12 @@ body:has(.blog-root) a:hover {
 
 /* Long-form posts: wider measure (borischerny-style reading width) */
 .site-layout:has(.blog-article-page) {
-  max-width: min(76rem, calc(100vw - 2.5rem));
-  gap: 3rem 3rem;
-  padding-left: 2rem;
-  padding-right: 2rem;
+  width: 100%;
+  max-width: min(72rem, calc(100vw - 2.5rem));
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 .site-main-column {
@@ -736,10 +738,16 @@ body:has(.blog-root) a:hover {
 .blog-article-body .blog-figure img {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
   border: 1px solid #d8e4f4;
   border-radius: 14px;
   background: #fafcff;
+}
+
+.blog-article-body .blog-figure {
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .blog-equation {
